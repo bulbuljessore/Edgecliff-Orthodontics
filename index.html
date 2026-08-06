@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FBF9FA;color:#1F1B1D;font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#166F69;text-decoration:none}
+a:hover{color:#4A2C4D}
+button{font:inherit;cursor:pointer}
+::selection{background:#D9CEDD;color:#1F1B1D}
+@keyframes eoDrift{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}100%{transform:translate3d(0,0,0)}}
+@keyframes eoMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes eoMarqueeB{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+</style>
+</helmet>
+
+<div style="background:#FBF9FA;color:#1F1B1D;font-family:'Instrument Sans',system-ui,sans-serif;overflow-x:hidden">
+
+<header data-screen-label="Header" style="position:sticky;top:0;z-index:200;background:rgba(251,249,250,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(74,44,77,0.12)">
+  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px);height:clamp(66px,7vw,86px);display:flex;align-items:center;gap:clamp(16px,3vw,44px)">
+    <a href="#top" style="display:flex;align-items:center;min-height:44px;gap:8px;color:#4A2C4D;flex-shrink:0">
+      <span style="font-family:'Newsreader',Georgia,serif;font-size:clamp(19px,1.7vw,25px);font-weight:500;letter-spacing:-0.015em;color:#4A2C4D">Edgecliff</span>
+      <span style="font-size:clamp(9px,0.85vw,11px);font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#166F69">Orthodontics</span>
+    </a>
+    <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:clamp(14px,1.9vw,30px);margin-left:auto">
+        <a href="#care" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Our care</a>
+        <a href="#patients" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Children &amp; teens</a>
+        <a href="#treatments" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Treatments</a>
+        <a href="#team" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Our team</a>
+        <a href="#locations" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Locations</a>
+        <a href="#faq" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">FAQ</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+        <sc-if value="{{ showPhonePill }}" hint-placeholder-val="{{ true }}">
+          <a href="tel:+61293272800" style="display:inline-flex;align-items:center;height:46px;padding:0 16px;border:1px solid rgba(74,44,77,0.28);border-radius:999px;font-size:14px;font-weight:600;color:#4A2C4D;letter-spacing:-0.01em;white-space:nowrap" style-hover="border-color:#4A2C4D;background:#F3EDF4">(02) 9327 2800</a>
+        </sc-if>
+        <a href="tel:+61293272800" style="display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;background:#166F69;color:#FBF9FA;font-size:14px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap" style-hover="background:#4A2C4D;color:#FBF9FA">Book a consultation</a>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isNarrow }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+        <a href="tel:+61293272800" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:46px;padding:0 16px;border-radius:999px;background:#166F69;color:#FBF9FA;font-size:14px;font-weight:600">Call</a>
+        <button type="button" onClick="{{ toggleMenu }}" aria-label="Menu" style="display:inline-flex;flex-direction:column;justify-content:center;gap:5px;min-height:46px;min-width:46px;padding:0 12px;border:1px solid rgba(74,44,77,0.28);border-radius:999px;background:transparent">
+          <span style="display:block;width:18px;height:1.5px;background:#4A2C4D"></span>
+          <span style="display:block;width:18px;height:1.5px;background:#4A2C4D"></span>
+        </button>
+      </div>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav style="border-top:1px solid rgba(74,44,77,0.12);background:#FBF9FA;padding:12px clamp(18px,4vw,56px) 24px;display:flex;flex-direction:column">
+      <a href="#care" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;font-size:17px;font-weight:500;color:#1F1B1D;border-bottom:1px solid rgba(74,44,77,0.09)">Our care</a>
+      <a href="#patients" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;font-size:17px;font-weight:500;color:#1F1B1D;border-bottom:1px solid rgba(74,44,77,0.09)">Children, teens &amp; adults</a>
+      <a href="#treatments" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;font-size:17px;font-weight:500;color:#1F1B1D;border-bottom:1px solid rgba(74,44,77,0.09)">Treatments</a>
+      <a href="#team" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;font-size:17px;font-weight:500;color:#1F1B1D;border-bottom:1px solid rgba(74,44,77,0.09)">Our team</a>
+      <a href="#locations" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;font-size:17px;font-weight:500;color:#1F1B1D;border-bottom:1px solid rgba(74,44,77,0.09)">Locations</a>
+      <a href="#faq" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;font-size:17px;font-weight:500;color:#1F1B1D;border-bottom:1px solid rgba(74,44,77,0.09)">FAQ</a>
+      <a href="#refer" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;font-size:17px;font-weight:500;color:#1F1B1D">Refer a patient</a>
+    </nav>
+  </sc-if>
+</header>
+
+<section id="top" data-screen-label="Hero" style="position:relative;padding:clamp(48px,7vw,96px) clamp(18px,4vw,56px) clamp(56px,7vw,110px);overflow:hidden">
+  <div data-parallax="0.35" style="position:absolute;top:-14%;right:-12%;width:min(58vw,760px);height:min(58vw,760px);border-radius:50%;background:radial-gradient(circle at 34% 30%, rgba(217,206,221,0.75), rgba(217,206,221,0) 68%);pointer-events:none"></div>
+  <div data-parallax="-0.22" style="position:absolute;bottom:-22%;left:-16%;width:min(46vw,560px);height:min(46vw,560px);border-radius:50%;background:radial-gradient(circle at 60% 40%, rgba(47,168,160,0.16), rgba(47,168,160,0) 70%);pointer-events:none"></div>
+
+  <div style="position:relative;max-width:1320px;margin:0 auto">
+    <div data-reveal="up" style="display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border:1px solid rgba(74,44,77,0.22);border-radius:999px;margin-bottom:clamp(22px,3vw,38px)">
+      <span style="width:7px;height:7px;border-radius:50%;background:#2FA8A0;display:block"></span>
+      <span style="font-size:12px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:#4A2C4D">Specialist orthodontists · Sydney</span>
+    </div>
+
+    <h1 data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(46px,9.4vw,144px);line-height:0.92;letter-spacing:-0.035em;color:#4A2C4D;text-wrap:balance;max-width:15ch">Creating beautiful <em style="font-style:italic;color:#166F69">smiles</em></h1>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,4vw,72px);align-items:end;margin-top:clamp(30px,4vw,56px)">
+      <p data-reveal="up" style="margin:0;font-size:clamp(17px,1.5vw,22px);line-height:1.6;color:#3A3237;max-width:52ch;text-wrap:pretty">When it comes to straight teeth, we're experts. With decades of experience caring for patients of all ages, our specialist team are here to give you all the information you may need regarding orthodontic treatment.</p>
+      <div data-reveal="up" style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="tel:+61293272800" style="display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;background:#166F69;color:#FBF9FA;font-size:16px;font-weight:600;letter-spacing:-0.01em" style-hover="background:#4A2C4D;color:#FBF9FA">Book an appointment</a>
+        <a href="#process" style="display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;border:1px solid rgba(74,44,77,0.3);color:#4A2C4D;font-size:16px;font-weight:600;letter-spacing:-0.01em" style-hover="background:#F3EDF4;border-color:#4A2C4D">Consultation process</a>
+      </div>
+    </div>
+
+    <div data-reveal="up" style="margin-top:clamp(38px,5vw,80px);border-radius:clamp(14px,1.6vw,22px);overflow:hidden;border:1px solid rgba(74,44,77,0.16);background:#F1EBF2">
+      <div data-parallax="0.14" role="img" aria-label="Patient smiling in the treatment chair at Edgecliff Orthodontics" style="position:relative;aspect-ratio:21/9;min-height:260px;background-color:#F1EBF2;background-image:url('uploads/ChatGPT%20Image%20Aug%207,%202026,%2012_50_06%20AM%20(1).png');background-size:cover;background-position:30% 40%;background-repeat:no-repeat"></div>
+    </div>
+
+    <div data-reveal="up" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:transparent;border:1px solid rgba(74,44,77,0.14);border-top:none;border-radius:0 0 clamp(14px,1.6vw,22px) clamp(14px,1.6vw,22px);overflow:hidden;margin-top:-1px">
+      <div style="background:#FBF9FA;box-shadow:0 0 0 1px rgba(74,44,77,0.14);padding:22px clamp(18px,2vw,28px)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#166F69;margin-bottom:8px">Eastern Suburbs</div>
+        <div style="font-size:15px;line-height:1.5;color:#1F1B1D">Suite 508, Eastpoint Tower<br />180 Ocean Street, Edgecliff 2027</div>
+        <div style="font-size:13px;color:#5C525A;margin-top:6px">Right above Edgecliff Station</div>
+      </div>
+      <div style="background:#FBF9FA;box-shadow:0 0 0 1px rgba(74,44,77,0.14);padding:22px clamp(18px,2vw,28px)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#166F69;margin-bottom:8px">Opening hours</div>
+        <div style="font-size:15px;line-height:1.5;color:#1F1B1D">Mon–Wed &amp; Fri, 8:30am – 5:00pm</div>
+        <div style="font-size:13px;color:#5C525A;margin-top:6px">Closed Thursday and weekends</div>
+      </div>
+      <div style="background:#FBF9FA;box-shadow:0 0 0 1px rgba(74,44,77,0.14);padding:22px clamp(18px,2vw,28px)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#166F69;margin-bottom:8px">Speak to us</div>
+        <a href="tel:+61293272800" style="display:inline-flex;align-items:center;min-height:44px;font-family:'Newsreader',Georgia,serif;font-size:clamp(22px,2.2vw,30px);color:#4A2C4D;letter-spacing:-0.02em">(02) 9327 2800</a>
+        <div style="font-size:13px;color:#5C525A;margin-top:6px">info@edgeclifforthodontics.com.au</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Accreditations" style="border-top:1px solid rgba(74,44,77,0.12);padding:clamp(40px,5vw,72px) clamp(18px,4vw,56px);background:#FBF9FA">
+  <div style="max-width:1320px;margin:0 auto">
+    <div data-reveal="up" style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px">
+      <span style="font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#5C525A">Registered &amp; accredited with</span>
+      <span style="font-size:13px;color:#5C525A">Specialist orthodontists — orthodontics is all we do</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:transparent;border:1px solid rgba(74,44,77,0.14);border-radius:clamp(10px,1.2vw,16px);overflow:hidden">
+      <sc-for list="{{ affiliations }}" as="a" hint-placeholder-count="4">
+        <div data-reveal="up" style="background:#FBF9FA;box-shadow:0 0 0 1px rgba(74,44,77,0.14);padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:14px;transition:background .35s ease" style-hover="background:#F3EDF4">
+          <span style="width:36px;height:36px;border-radius:8px;border:1px dashed rgba(74,44,77,0.35);display:block;flex-shrink:0"></span>
+          <span style="font-size:clamp(14px,1.15vw,16px);font-weight:600;letter-spacing:-0.015em;color:#4A2C4D;line-height:1.3">{{ a.name }}</span>
+          <span style="font-size:13px;line-height:1.5;color:#5C525A;margin-top:auto">{{ a.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="welcome" data-screen-label="Welcome" style="padding:clamp(76px,10vw,160px) clamp(18px,4vw,56px);background:#4A2C4D;color:#FBF9FA;text-align:center;position:relative;overflow:hidden">
+  <div data-parallax="0.2" style="position:absolute;top:-30%;left:50%;width:min(120vw,1200px);height:min(120vw,1200px);margin-left:calc(-1 * min(60vw, 600px));border-radius:50%;background:radial-gradient(circle,rgba(47,168,160,0.16),rgba(47,168,160,0) 62%);pointer-events:none"></div>
+  <div style="position:relative;max-width:1060px;margin:0 auto">
+    <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#D9CEDD;margin-bottom:clamp(26px,3vw,44px)">Welcome</div>
+    <p data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(27px,4.1vw,58px);line-height:1.18;letter-spacing:-0.028em;color:#FBF9FA;text-wrap:balance">Welcome to our specialist orthodontic practice, servicing Sydney's Eastern Suburbs.</p>
+    <p data-reveal="up" style="margin:clamp(26px,3vw,42px) auto 0;font-size:clamp(16px,1.3vw,19px);line-height:1.7;color:#D9CEDD;max-width:64ch;text-wrap:pretty">Orthodontics can give you a beautiful smile you're proud to show off, but it is also much more than that. With decades of experience caring for patients of all ages, our specialist team are here to give you a treatment result that is healthy too.</p>
+  </div>
+  <div data-reveal="up" style="position:relative;max-width:1060px;margin:clamp(44px,5vw,76px) auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:transparent;border:1px solid rgba(251,249,250,0.22);border-radius:clamp(10px,1.2vw,16px);overflow:hidden">
+    <div style="background:#4A2C4D;box-shadow:0 0 0 1px rgba(251,249,250,0.22);padding:clamp(22px,2.4vw,32px) 18px">
+      <div style="font-family:'Newsreader',Georgia,serif;font-size:clamp(30px,3.2vw,44px);line-height:1;color:#FBF9FA;letter-spacing:-0.03em">1997</div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:#D9CEDD;margin-top:12px">In Edgecliff since</div>
+    </div>
+    <div style="background:#4A2C4D;box-shadow:0 0 0 1px rgba(251,249,250,0.22);padding:clamp(22px,2.4vw,32px) 18px">
+      <div style="font-family:'Newsreader',Georgia,serif;font-size:clamp(30px,3.2vw,44px);line-height:1;color:#FBF9FA;letter-spacing:-0.03em">Two</div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:#D9CEDD;margin-top:12px">Specialist orthodontists</div>
+    </div>
+    <div style="background:#4A2C4D;box-shadow:0 0 0 1px rgba(251,249,250,0.22);padding:clamp(22px,2.4vw,32px) 18px">
+      <div style="font-family:'Newsreader',Georgia,serif;font-size:clamp(30px,3.2vw,44px);line-height:1;color:#FBF9FA;letter-spacing:-0.03em">$210</div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:#D9CEDD;margin-top:12px">Consultation fee</div>
+    </div>
+    <div style="background:#4A2C4D;box-shadow:0 0 0 1px rgba(251,249,250,0.22);padding:clamp(22px,2.4vw,32px) 18px">
+      <div style="font-family:'Newsreader',Georgia,serif;font-size:clamp(30px,3.2vw,44px);line-height:1;color:#FBF9FA;letter-spacing:-0.03em">5.0</div>
+      <div style="font-size:12px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:#D9CEDD;margin-top:12px">Across 43 Google reviews</div>
+    </div>
+  </div>
+</section>
+
+<section id="care" data-screen-label="More than a straight smile" style="padding:clamp(70px,9vw,150px) clamp(18px,4vw,56px);background:#FBF9FA">
+  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(36px,5vw,88px);align-items:start">
+    <div style="position:sticky;top:clamp(96px,11vw,140px)">
+      <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#166F69;margin-bottom:20px">More than aesthetics</div>
+      <h2 data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(34px,5.2vw,72px);line-height:1.02;letter-spacing:-0.03em;color:#4A2C4D;text-wrap:balance">A straight smile is the visible part. The rest matters just as much.</h2>
+      <p data-reveal="up" style="margin:24px 0 0;font-size:clamp(16px,1.3vw,19px);line-height:1.65;color:#3A3237;max-width:44ch;text-wrap:pretty">We go beyond aesthetics to improve your bite, reduce the risk of periodontal disease and improve related conditions.</p>
+      <a data-reveal="up" href="tel:+61293272800" style="display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:#4A2C4D;color:#FBF9FA;font-size:15px;font-weight:600;margin-top:30px" style-hover="background:#166F69;color:#FBF9FA">Talk to a specialist</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:clamp(14px,1.6vw,22px)">
+      <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="3">
+        <div data-reveal="up" style="border:1px solid rgba(74,44,77,0.16);border-radius:clamp(12px,1.4vw,18px);padding:clamp(26px,3vw,44px);background:#FFFFFF;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease" style-hover="transform:translateY(-4px);box-shadow:0 18px 44px -28px rgba(74,44,77,0.45)">
+          <div style="font-family:'Newsreader',Georgia,serif;font-size:clamp(30px,3.4vw,46px);line-height:1;color:#8E7A93;margin-bottom:18px">{{ p.num }}</div>
+          <h3 style="margin:0 0 12px;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(21px,2.1vw,29px);line-height:1.15;letter-spacing:-0.02em;color:#4A2C4D">{{ p.title }}</h3>
+          <p style="margin:0;font-size:clamp(15px,1.15vw,17px);line-height:1.65;color:#3A3237;text-wrap:pretty">{{ p.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="patients" data-screen-label="Who we treat" style="padding:clamp(70px,9vw,150px) clamp(18px,4vw,56px);background:#4A2C4D;color:#FBF9FA">
+  <div style="max-width:1320px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between;margin-bottom:clamp(34px,4vw,64px)">
+      <div>
+        <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#D9CEDD;margin-bottom:20px">Who we treat</div>
+        <h2 data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(34px,5.2vw,72px);line-height:1.02;letter-spacing:-0.03em;color:#FBF9FA;max-width:16ch;text-wrap:balance">Patients of all ages, at every stage</h2>
+      </div>
+      <p data-reveal="up" style="margin:0;font-size:clamp(15px,1.2vw,18px);line-height:1.65;color:#D9CEDD;max-width:34ch;text-wrap:pretty">The right time to start is different for everyone. Here is what treatment usually looks like at each stage.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(14px,1.6vw,22px)">
+      <sc-for list="{{ segments }}" as="s" hint-placeholder-count="3">
+        <a href="{{ s.href }}" data-reveal="up" style="display:block;border:1px solid rgba(251,249,250,0.2);border-radius:clamp(12px,1.4vw,18px);overflow:hidden;background:rgba(251,249,250,0.05);color:#FBF9FA;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s ease,border-color .4s ease" style-hover="transform:translateY(-6px);background:rgba(251,249,250,0.1);border-color:rgba(47,168,160,0.7);color:#FBF9FA">
+          <div style="position:relative;aspect-ratio:4/3;background-color:rgba(251,249,250,0.06);background-image:url({{ s.photo }});background-size:cover;background-position:50% 22%;background-repeat:no-repeat"></div>
+          <div style="padding:clamp(22px,2.4vw,34px)">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px">
+              <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(24px,2.5vw,34px);letter-spacing:-0.02em;color:#FBF9FA">{{ s.title }}</h3>
+              <span style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#D9CEDD;white-space:nowrap">{{ s.age }}</span>
+            </div>
+            <p style="margin:0;font-size:15px;line-height:1.6;color:#D9CEDD;text-wrap:pretty">{{ s.body }}</p>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="treatments" data-screen-label="Treatments" style="padding:clamp(70px,9vw,150px) clamp(18px,4vw,56px);background:#FBF9FA">
+  <div style="max-width:1320px;margin:0 auto">
+    <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#166F69;margin-bottom:20px">Treatments</div>
+    <h2 data-reveal="up" style="margin:0 0 clamp(34px,4vw,60px);font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(34px,5.2vw,72px);line-height:1.02;letter-spacing:-0.03em;color:#4A2C4D;max-width:18ch;text-wrap:balance">Modern appliances, chosen to suit the case</h2>
+
+    <div style="border-top:1px solid rgba(74,44,77,0.22)">
+      <sc-for list="{{ treatments }}" as="t" hint-placeholder-count="3">
+        <div data-reveal="up" style="position:relative;border-bottom:1px solid rgba(74,44,77,0.16);padding:clamp(26px,3.2vw,48px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(18px,2.6vw,44px);align-items:start;transition:background .4s ease,padding-left .4s cubic-bezier(.2,.8,.2,1),padding-right .4s cubic-bezier(.2,.8,.2,1)" style-hover="background:#F3EDF4;padding-left:clamp(14px,1.6vw,26px);padding-right:clamp(14px,1.6vw,26px)">
+          <div style="display:flex;align-items:flex-start;gap:clamp(14px,1.6vw,24px)">
+            <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.08em;color:#166F69;padding-top:10px;flex-shrink:0">{{ t.num }}</span>
+            <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(26px,3.4vw,48px);line-height:1.05;letter-spacing:-0.03em;color:#4A2C4D;text-wrap:balance">{{ t.title }}</h3>
+          </div>
+          <p style="margin:0;font-size:clamp(15px,1.15vw,17px);line-height:1.7;color:#3A3237;max-width:46ch;text-wrap:pretty">{{ t.body }}</p>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div>
+              <div style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#5C525A;margin-bottom:7px">Best suited to</div>
+              <div style="font-size:15px;line-height:1.5;color:#1F1B1D;font-weight:500">{{ t.bestFor }}</div>
+            </div>
+            <div>
+              <div style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#5C525A;margin-bottom:7px">Appliance</div>
+              <span style="display:inline-flex;align-items:center;padding:6px 13px;border:1px solid rgba(74,44,77,0.26);border-radius:999px;font-size:13px;font-weight:600;color:#4A2C4D">{{ t.kind }}</span>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <p data-reveal="up" style="margin:clamp(24px,3vw,40px) 0 0;font-size:15px;line-height:1.65;color:#5C525A;max-width:60ch;text-wrap:pretty">Which option suits you depends on your bite, not just on preference. We assess that at your first consultation and explain the trade-offs before anything begins.</p>
+  </div>
+</section>
+
+<section id="process" data-screen-label="Consultation process" style="padding:clamp(70px,9vw,150px) clamp(18px,4vw,56px);background:#F7F3F8;border-top:1px solid rgba(74,44,77,0.1);border-bottom:1px solid rgba(74,44,77,0.1)">
+  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(36px,5vw,88px);align-items:start">
+    <div style="position:sticky;top:clamp(96px,11vw,140px)">
+      <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#166F69;margin-bottom:20px">Consultation process</div>
+      <h2 data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(34px,5.2vw,68px);line-height:1.02;letter-spacing:-0.03em;color:#4A2C4D;max-width:14ch;text-wrap:balance">What happens when you come in</h2>
+      <div data-reveal="up" style="margin-top:28px;border:1px solid rgba(74,44,77,0.16);border-radius:14px;overflow:hidden;background:#FFFFFF">
+        <div role="img" aria-label="Treatment room with intraoral scanner" style="aspect-ratio:4/5;background-color:#F1EBF2;background-image:url('uploads/ChatGPT%20Image%20Aug%207,%202026,%2012_50_08%20AM%20(5).png');background-size:cover;background-position:50% 50%;background-repeat:no-repeat"></div>
+      </div>
+    </div>
+    <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+        <li data-reveal="up" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,2.4vw,34px);padding:clamp(24px,3vw,40px) 0;border-bottom:1px solid rgba(74,44,77,0.14)">
+          <div style="width:clamp(44px,4vw,58px);height:clamp(44px,4vw,58px);border-radius:50%;border:1px solid rgba(74,44,77,0.3);display:flex;align-items:center;justify-content:center;font-family:'Newsreader',Georgia,serif;font-size:clamp(17px,1.6vw,21px);color:#4A2C4D;flex-shrink:0">{{ st.n }}</div>
+          <div>
+            <h3 style="margin:0 0 10px;font-family:'Newsreader',Georgia,serif;font-weight:500;font-size:clamp(21px,2.2vw,31px);letter-spacing:-0.02em;line-height:1.15;color:#4A2C4D">{{ st.title }}</h3>
+            <p style="margin:0;font-size:clamp(15px,1.15vw,17px);line-height:1.65;color:#3A3237;max-width:52ch;text-wrap:pretty">{{ st.body }}</p>
+          </div>
+        </li>
+      </sc-for>
+    </ol>
+  </div>
+</section>
+
+<section id="team" data-screen-label="Our team" style="padding:clamp(70px,9vw,150px) clamp(18px,4vw,56px);background:#FBF9FA">
+  <div style="max-width:1320px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between;margin-bottom:clamp(34px,4vw,60px)">
+      <div>
+        <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#166F69;margin-bottom:20px">Our team</div>
+        <h2 data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(34px,5.2vw,72px);line-height:1.02;letter-spacing:-0.03em;color:#4A2C4D;max-width:16ch;text-wrap:balance">Meet your specialist orthodontists</h2>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(14px,1.6vw,22px)">
+      <sc-for list="{{ team }}" as="m" hint-placeholder-count="0">
+        <div data-reveal="up" style="border:1px solid rgba(74,44,77,0.16);border-radius:clamp(12px,1.4vw,18px);background:#FFFFFF;overflow:hidden;display:flex;flex-wrap:wrap;align-items:stretch;align-content:flex-start">
+          <div role="img" aria-label="{{ m.name }}" style="flex:1 1 240px;min-width:0;min-height:clamp(320px,25vw,430px);background-color:#F1EBF2;background-image:url({{ m.photo }});background-size:cover;background-position:50% 12%;background-repeat:no-repeat"></div>
+          <div style="flex:1 1 260px;min-width:0;padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);justify-content:center">
+            <div>
+              <h3 style="margin:0 0 14px;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(26px,2.9vw,40px);letter-spacing:-0.03em;line-height:1.02;color:#4A2C4D">{{ m.name }}</h3>
+              <div style="display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0.06em;line-height:1.7;color:#166F69;text-transform:uppercase;border-top:1px solid rgba(22,111,105,0.3);border-bottom:1px solid rgba(22,111,105,0.3);padding:7px 0">{{ m.role }}</div>
+            </div>
+            <p style="margin:0;font-size:clamp(15px,1.15vw,17px);line-height:1.75;color:#3A3237;text-wrap:pretty;max-width:46ch">{{ m.bio }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{ showReviews }}" hint-placeholder-val="{{ true }}">
+<section data-screen-label="Reviews" style="padding:clamp(70px,9vw,140px) 0;background:#F7F3F8;border-top:1px solid rgba(74,44,77,0.1);overflow:hidden">
+  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px)">
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between;margin-bottom:clamp(30px,3.5vw,52px)">
+      <div>
+        <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#166F69;margin-bottom:20px">What patients say</div>
+        <h2 data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(34px,5.2vw,68px);line-height:1.02;letter-spacing:-0.03em;color:#4A2C4D;max-width:15ch;text-wrap:balance">Rated 5.0 across 43 Google reviews</h2>
+      </div>
+      <div data-reveal="up" style="display:flex;align-items:center;gap:14px;padding:16px 22px;border:1px solid rgba(74,44,77,0.18);border-radius:999px;background:#FFFFFF">
+        <span style="font-family:'Newsreader',Georgia,serif;font-size:clamp(28px,2.8vw,38px);line-height:1;color:#4A2C4D">5.0</span>
+        <div style="display:flex;gap:4px">
+          <sc-for list="{{ ratingStars }}" as="star" hint-placeholder-count="5">
+            <span style="width:11px;height:11px;border-radius:2px;background:#166F69;display:block"></span>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="overflow:hidden;padding:4px 0">
+    <div style="display:flex;gap:clamp(14px,1.6vw,22px);width:max-content;animation:eoMarquee 78s linear infinite">
+      <sc-for list="{{ rowA }}" as="r" hint-placeholder-count="6">
+        <figure style="margin:0;flex-shrink:0;width:clamp(280px,26vw,400px);border:1px solid rgba(74,44,77,0.16);border-radius:clamp(12px,1.4vw,18px);padding:clamp(24px,2.4vw,32px);background:#FFFFFF;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:5px">
+            <sc-for list="{{ r.stars }}" as="star" hint-placeholder-count="5">
+              <span style="width:10px;height:10px;border-radius:2px;background:#166F69;display:block"></span>
+            </sc-for>
+          </div>
+          <blockquote style="margin:0;font-family:'Newsreader',Georgia,serif;font-size:clamp(16px,1.3vw,19px);line-height:1.5;letter-spacing:-0.012em;color:#4A2C4D;text-wrap:pretty">{{ r.quote }}</blockquote>
+          <figcaption style="margin-top:auto;font-size:12px;font-weight:600;letter-spacing:0.11em;text-transform:uppercase;color:#5C525A">{{ r.name }}</figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+  <div style="overflow:hidden;padding:clamp(14px,1.6vw,22px) 0 4px">
+    <div style="display:flex;gap:clamp(14px,1.6vw,22px);width:max-content;animation:eoMarqueeB 92s linear infinite">
+      <sc-for list="{{ rowB }}" as="r" hint-placeholder-count="6">
+        <figure style="margin:0;flex-shrink:0;width:clamp(280px,26vw,400px);border:1px solid rgba(74,44,77,0.16);border-radius:clamp(12px,1.4vw,18px);padding:clamp(24px,2.4vw,32px);background:#FFFFFF;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:5px">
+            <sc-for list="{{ r.stars }}" as="star" hint-placeholder-count="5">
+              <span style="width:10px;height:10px;border-radius:2px;background:#166F69;display:block"></span>
+            </sc-for>
+          </div>
+          <blockquote style="margin:0;font-family:'Newsreader',Georgia,serif;font-size:clamp(16px,1.3vw,19px);line-height:1.5;letter-spacing:-0.012em;color:#4A2C4D;text-wrap:pretty">{{ r.quote }}</blockquote>
+          <figcaption style="margin-top:auto;font-size:12px;font-weight:600;letter-spacing:0.11em;text-transform:uppercase;color:#5C525A">{{ r.name }}</figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px)">
+  </div>
+</section>
+</sc-if>
+
+<section id="locations" data-screen-label="Locations" style="padding:clamp(70px,9vw,150px) clamp(18px,4vw,56px);background:#FBF9FA">
+  <div style="max-width:1320px;margin:0 auto">
+    <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#166F69;margin-bottom:20px">Find us</div>
+    <h2 data-reveal="up" style="margin:0 0 clamp(34px,4vw,60px);font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(34px,5.2vw,72px);line-height:1.02;letter-spacing:-0.03em;color:#4A2C4D;max-width:18ch;text-wrap:balance">Right above Edgecliff Station</h2>
+
+    <sc-for list="{{ locations }}" as="l" hint-placeholder-count="1">
+      <div data-reveal="up" style="display:flex;flex-wrap:wrap;gap:clamp(14px,1.6vw,22px)">
+        <div role="img" aria-label="Map showing Edgecliff Orthodontics beside Edgecliff Station" style="flex:2 1 320px;min-width:0;border-radius:clamp(14px,1.8vw,24px);overflow:hidden;min-height:clamp(280px,32vw,460px);background-color:#F1EBF2;background-image:url('uploads/ChatGPT%20Image%20Aug%207,%202026,%2012_50_09%20AM%20(7).png');background-size:cover;background-position:50% 50%;background-repeat:no-repeat"></div>
+        <div role="img" aria-label="Entrance to Eastpoint Tower, 180 Ocean Street" style="flex:1 1 240px;min-width:0;border-radius:clamp(14px,1.8vw,24px);overflow:hidden;min-height:clamp(260px,28vw,400px);background-color:#F1EBF2;background-image:url('uploads/ChatGPT%20Image%20Aug%207,%202026,%2012_50_08%20AM%20(6).png');background-size:cover;background-position:50% 60%;background-repeat:no-repeat"></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1px;background:transparent;margin-top:clamp(28px,3.4vw,52px)">
+        <div data-reveal="up" style="background:#FBF9FA;box-shadow:0 0 0 1px rgba(74,44,77,0.16);padding:clamp(24px,2.6vw,36px) clamp(18px,2vw,28px)">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#166F69;margin-bottom:16px">The rooms</div>
+          <address style="font-style:normal;font-family:'Newsreader',Georgia,serif;font-size:clamp(19px,1.8vw,25px);line-height:1.35;letter-spacing:-0.02em;color:#4A2C4D">{{ l.address }}</address>
+        </div>
+        <div data-reveal="up" style="background:#FBF9FA;box-shadow:0 0 0 1px rgba(74,44,77,0.16);padding:clamp(24px,2.6vw,36px) clamp(18px,2vw,28px)">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#166F69;margin-bottom:16px">Getting here</div>
+          <p style="margin:0;font-size:15px;line-height:1.65;color:#3A3237;text-wrap:pretty">{{ l.directions }}</p>
+        </div>
+        <div data-reveal="up" style="background:#FBF9FA;box-shadow:0 0 0 1px rgba(74,44,77,0.16);padding:clamp(24px,2.6vw,36px) clamp(18px,2vw,28px)">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#166F69;margin-bottom:16px">Opening hours</div>
+          <sc-for list="{{ l.hours }}" as="h" hint-placeholder-count="4">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid rgba(74,44,77,0.09)">
+              <span style="font-size:14px;color:#3A3237">{{ h.d }}</span>
+              <span style="font-size:14px;font-weight:600;color:#1F1B1D;font-variant-numeric:tabular-nums">{{ h.t }}</span>
+            </div>
+          </sc-for>
+          <div style="font-size:13px;line-height:1.5;color:#5C525A;margin-top:12px">{{ l.hoursNote }}</div>
+        </div>
+        <div data-reveal="up" style="background:#FBF9FA;box-shadow:0 0 0 1px rgba(74,44,77,0.16);padding:clamp(24px,2.6vw,36px) clamp(18px,2vw,28px);display:flex;flex-direction:column">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#166F69;margin-bottom:16px">Book</div>
+          <a href="tel:+61293272800" style="display:inline-flex;align-items:center;min-height:48px;font-family:'Newsreader',Georgia,serif;font-size:clamp(22px,2.1vw,29px);letter-spacing:-0.025em;color:#4A2C4D;line-height:1" style-hover="color:#166F69">(02) 9327 2800</a>
+          <p style="margin:10px 0 20px;font-size:14px;line-height:1.6;color:#5C525A">Appointments are booked over the phone. No referral needed.</p>
+          <a href="tel:+61293272800" style="display:inline-flex;align-items:center;align-self:flex-start;min-height:50px;padding:0 24px;border-radius:999px;background:#166F69;color:#FBF9FA;font-size:15px;font-weight:600;margin-top:auto" style-hover="background:#4A2C4D;color:#FBF9FA">Call the practice</a>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section id="faq" data-screen-label="FAQ" style="padding:clamp(70px,9vw,150px) clamp(18px,4vw,56px);background:#F7F3F8;border-top:1px solid rgba(74,44,77,0.1)">
+  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(30px,4vw,72px);align-items:start">
+    <div style="position:sticky;top:clamp(96px,11vw,140px)">
+      <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#166F69;margin-bottom:20px">Common questions</div>
+      <h2 data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(32px,4.6vw,62px);line-height:1.03;letter-spacing:-0.03em;color:#4A2C4D;max-width:12ch;text-wrap:balance">Before you call</h2>
+      <p data-reveal="up" style="margin:22px 0 0;font-size:16px;line-height:1.65;color:#3A3237;max-width:36ch;text-wrap:pretty">Anything not answered here, our team is happy to talk it through on the phone.</p>
+    </div>
+    <div data-reveal="up" style="border-top:1px solid rgba(74,44,77,0.16)">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+        <div style="border-bottom:1px solid rgba(74,44,77,0.16)">
+          <button type="button" onClick="{{ f.onClick }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px;padding:18px 0;background:transparent;border:none;text-align:left;color:#4A2C4D" style-hover="color:#166F69">
+            <span style="font-family:'Newsreader',Georgia,serif;font-size:clamp(18px,1.7vw,24px);font-weight:500;letter-spacing:-0.015em;line-height:1.3">{{ f.q }}</span>
+            <span style="font-size:22px;line-height:1;flex-shrink:0;color:#166F69">{{ f.sign }}</span>
+          </button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:0 0 24px">
+              <sc-if value="{{ f.flag }}" hint-placeholder-val="{{ false }}">
+                <span style="display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#8A3E12;background:#FDF1E7;border:1px solid rgba(138,62,18,0.3);border-radius:4px;padding:5px 8px;margin-bottom:12px">Placeholder — confirm</span>
+              </sc-if>
+              <p style="margin:0;font-size:clamp(15px,1.15vw,17px);line-height:1.7;color:#3A3237;max-width:60ch;text-wrap:pretty">{{ f.a }}</p>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="refer" data-screen-label="Refer a patient" style="padding:clamp(60px,7vw,110px) clamp(18px,4vw,56px);background:#4A2C4D;color:#FBF9FA">
+  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,64px);align-items:center">
+    <div>
+      <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#D9CEDD;margin-bottom:18px">For referring dentists</div>
+      <h2 data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(30px,4.2vw,56px);line-height:1.05;letter-spacing:-0.03em;color:#FBF9FA;max-width:16ch;text-wrap:balance">Refer a patient to our rooms</h2>
+    </div>
+    <div data-reveal="up" style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+      <p style="margin:0;font-size:clamp(15px,1.2vw,18px);line-height:1.65;color:#D9CEDD;max-width:44ch;text-wrap:pretty">We work closely with general dentists across Sydney's Eastern Suburbs. Send a referral through and we will keep you updated on your patient's progress.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="mailto:info@edgeclifforthodontics.com.au" style="display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:999px;background:#FBF9FA;color:#4A2C4D;font-size:15px;font-weight:600" style-hover="background:#2FA8A0;color:#1F1B1D">Refer a patient</a>
+        <a href="tel:+61293272800" style="display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:999px;border:1px solid rgba(251,249,250,0.4);color:#FBF9FA;font-size:15px;font-weight:600" style-hover="background:rgba(251,249,250,0.12);color:#FBF9FA">(02) 9327 2800</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Closing CTA" style="padding:clamp(80px,11vw,180px) clamp(18px,4vw,56px);background:#FBF9FA;text-align:center;position:relative;overflow:hidden">
+  <div data-parallax="0.3" style="position:absolute;top:50%;left:50%;width:min(90vw,900px);height:min(90vw,900px);margin:-45vw 0 0 -45vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(217,206,221,0.5),rgba(217,206,221,0) 66%);pointer-events:none"></div>
+  <div style="position:relative;max-width:900px;margin:0 auto">
+    <h2 data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(36px,6.4vw,92px);line-height:1;letter-spacing:-0.035em;color:#4A2C4D;text-wrap:balance">Ready when you are</h2>
+    <p data-reveal="up" style="margin:22px auto 0;font-size:clamp(16px,1.4vw,20px);line-height:1.6;color:#3A3237;max-width:46ch;text-wrap:pretty">Appointments are booked over the phone. Call our rooms and we will find a time that works for you.</p>
+    <a data-reveal="up" href="tel:+61293272800" style="display:inline-flex;align-items:center;min-height:60px;padding:0 34px;border-radius:999px;background:#166F69;color:#FBF9FA;font-family:'Newsreader',Georgia,serif;font-size:clamp(19px,1.8vw,25px);letter-spacing:-0.01em;margin-top:34px" style-hover="background:#4A2C4D;color:#FBF9FA">Call (02) 9327 2800</a>
+  </div>
+</section>
+
+<footer data-screen-label="Footer" style="background:#1F1B1D;color:#FBF9FA;padding:clamp(52px,6vw,90px) clamp(18px,4vw,56px) clamp(28px,3vw,44px)">
+  <div style="max-width:1320px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(18px,2.2vw,30px);padding-bottom:clamp(36px,4vw,60px);border-bottom:1px solid rgba(251,249,250,0.16)">
+      <a href="#locations" style="position:relative;min-height:clamp(270px,28vw,340px);border-radius:clamp(12px,1.4vw,18px);overflow:hidden;border:1px solid rgba(251,249,250,0.2);background-color:#26212B;background-image:url('uploads/ChatGPT%20Image%20Aug%207,%202026,%2012_50_09%20AM%20(8).png');background-size:cover;background-position:50% 45%;background-repeat:no-repeat;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,2.2vw,28px);color:#FBF9FA;transition:border-color .4s ease" style-hover="border-color:#2FA8A0;color:#FBF9FA">
+        <span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(31,27,29,0.92) 0%,rgba(31,27,29,0.55) 42%,rgba(31,27,29,0.05) 100%);pointer-events:none"></span>
+        <span style="position:relative;font-family:'Newsreader',Georgia,serif;font-size:clamp(21px,2vw,28px);letter-spacing:-0.02em;line-height:1.2;color:#FBF9FA">Suite 508, Eastpoint Tower<br />180 Ocean Street, Edgecliff</span>
+        <span style="position:relative;font-size:14px;color:rgba(251,249,250,0.85);margin-top:12px">Right above Edgecliff Station — get directions</span>
+      </a>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:clamp(20px,2.4vw,30px)">
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#2FA8A0;margin-bottom:12px">Speak to us</div>
+          <a href="tel:+61293272800" style="display:inline-flex;align-items:center;min-height:52px;font-family:'Newsreader',Georgia,serif;font-size:clamp(27px,2.8vw,38px);line-height:1;letter-spacing:-0.03em;color:#FBF9FA" style-hover="color:#2FA8A0">(02) 9327 2800</a>
+          <a href="mailto:info@edgeclifforthodontics.com.au" style="display:flex;align-items:center;min-height:44px;font-size:14px;color:rgba(251,249,250,0.8);word-break:break-word" style-hover="color:#2FA8A0">info@edgeclifforthodontics.com.au</a>
+          <p style="margin:12px 0 0;font-size:14px;line-height:1.6;color:rgba(251,249,250,0.6);max-width:32ch">Appointments are booked over the phone. No referral needed.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+          <a href="tel:+61293272800" style="display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:#2FA8A0;color:#1F1B1D;font-size:14px;font-weight:600" style-hover="background:#FBF9FA;color:#4A2C4D">Book an appointment</a>
+          <div style="display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(251,249,250,0.14);width:100%">
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(251,249,250,0.55)">Follow</span>
+            <a href="https://www.instagram.com/edgecliff_orthodontics/" aria-label="Edgecliff Orthodontics on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid rgba(251,249,250,0.3);border-radius:50%;color:#FBF9FA;transition:background .3s ease,border-color .3s ease" style-hover="background:rgba(251,249,250,0.12);border-color:#2FA8A0;color:#FBF9FA">
+              <span style="position:relative;width:19px;height:19px;border:1.6px solid currentColor;border-radius:6px;display:block">
+                <span style="position:absolute;top:50%;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border:1.6px solid currentColor;border-radius:50%;display:block"></span>
+                <span style="position:absolute;top:2px;right:2px;width:2.4px;height:2.4px;border-radius:50%;background:currentColor;display:block"></span>
+              </span>
+            </a>
+            <a href="https://www.facebook.com/my.happy.smile/" aria-label="Edgecliff Orthodontics on Facebook" title="Facebook" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid rgba(251,249,250,0.3);border-radius:50%;color:#FBF9FA;transition:background .3s ease,border-color .3s ease" style-hover="background:rgba(251,249,250,0.12);border-color:#2FA8A0;color:#FBF9FA">
+              <span style="font-family:'Newsreader',Georgia,serif;font-size:23px;font-weight:600;line-height:1;display:block;transform:translateY(-1px)">f</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#2FA8A0;margin-bottom:16px">Opening hours</div>
+        <div style="border-top:1px solid rgba(251,249,250,0.16)">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(251,249,250,0.1)"><span style="font-size:14px;color:rgba(251,249,250,0.72)">Mon – Wed</span><span style="font-size:14px;font-weight:600;color:#FBF9FA;font-variant-numeric:tabular-nums">8:30am – 5:00pm</span></div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(251,249,250,0.1)"><span style="font-size:14px;color:rgba(251,249,250,0.72)">Thursday</span><span style="font-size:14px;font-weight:600;color:rgba(251,249,250,0.5)">Closed</span></div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(251,249,250,0.1)"><span style="font-size:14px;color:rgba(251,249,250,0.72)">Friday</span><span style="font-size:14px;font-weight:600;color:#FBF9FA;font-variant-numeric:tabular-nums">8:30am – 5:00pm</span></div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0"><span style="font-size:14px;color:rgba(251,249,250,0.72)">Sat – Sun</span><span style="font-size:14px;font-weight:600;color:rgba(251,249,250,0.5)">Closed</span></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:14px;margin-top:14px;padding:12px 14px;border-radius:9px;background:rgba(251,249,250,0.06)">
+          <span style="font-size:13px;color:rgba(251,249,250,0.7)">First appointment</span>
+          <span style="font-size:13px;font-weight:600;color:#FBF9FA">8:30am</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:14px;margin-top:8px;padding:12px 14px;border-radius:9px;background:rgba(251,249,250,0.06)">
+          <span style="font-size:13px;color:rgba(251,249,250,0.7)">Last appointment</span>
+          <span style="font-size:13px;font-weight:600;color:#FBF9FA">4:45pm</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#2FA8A0;margin-bottom:16px">Pages</div>
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <a href="#care" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:rgba(251,249,250,0.82)" style-hover="color:#2FA8A0">About</a>
+          <a href="#patients" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:rgba(251,249,250,0.82)" style-hover="color:#2FA8A0">Children, teens &amp; adults</a>
+          <a href="#treatments" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:rgba(251,249,250,0.82)" style-hover="color:#2FA8A0">Treatments</a>
+          <a href="#process" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:rgba(251,249,250,0.82)" style-hover="color:#2FA8A0">Appointments</a>
+          <a href="#faq" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:rgba(251,249,250,0.82)" style-hover="color:#2FA8A0">FAQ</a>
+          <a href="#refer" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:rgba(251,249,250,0.82)" style-hover="color:#2FA8A0">Refer a patient</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin:clamp(32px,4vw,56px) 0 0;padding:clamp(26px,3vw,40px) clamp(18px,3vw,32px);border:1px solid rgba(251,249,250,0.16);border-radius:clamp(12px,1.4vw,18px);text-align:center">
+      <div style="font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#2FA8A0;margin-bottom:14px">Acknowledgement of Country</div>
+      <p style="margin:0 auto;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(16px,1.5vw,21px);line-height:1.6;color:rgba(251,249,250,0.88);max-width:62ch;text-wrap:pretty">We acknowledge the Gadigal of the Eora Nation, the traditional custodians of this land and pay our respects to the Elders both past and present.</p>
+    </div>
+
+    <div style="margin-top:clamp(32px,4vw,52px);border-top:1px solid rgba(251,249,250,0.12);padding-top:clamp(24px,3vw,36px)">
+      <div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:clamp(20px,2.4vw,30px)">
+        <span style="font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1;letter-spacing:-0.03em;color:#FBF9FA">Edgecliff</span>
+        <span style="font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#2FA8A0">Orthodontics</span>
+        <span style="font-size:13px;color:rgba(251,249,250,0.55);margin-left:auto">Specialist orthodontists in Sydney's Eastern Suburbs since 1997</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between">
+        <span style="font-size:13px;color:rgba(251,249,250,0.5)">© 2026 Edgecliff Orthodontics</span>
+        <span style="font-size:13px;color:rgba(251,249,250,0.5)">Suite 508, Eastpoint Tower, 180 Ocean Street, Edgecliff NSW 2027</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showReviews&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;}}">
+class Component extends DCLogic {
+  state = { isNarrow: false, wide: false, menuOpen: false, openFaq: 0 };
+
+  componentDidMount() {
+    this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._resize = () => {
+      const n = window.innerWidth < 1100;
+      const w = window.innerWidth >= 1240;
+      if (n !== this.state.isNarrow || w !== this.state.wide) this.setState({ isNarrow: n, wide: w, menuOpen: false });
+    };
+    this._resize();
+    window.addEventListener('resize', this._resize);
+
+    this._scroll = () => {
+      if (this.reduced) return;
+      const vh = window.innerHeight;
+      if (this._px) {
+        this._px.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) return;
+          const f = parseFloat(el.getAttribute('data-parallax')) || 0.1;
+          const p = (r.top + r.height / 2 - vh / 2) / vh;
+          el.style.transform = 'translate3d(0,' + (-p * f * 170).toFixed(2) + 'px,0)';
+        });
+      }
+      // Reveal sweep: self-healing, no observer state to go stale.
+      document.querySelectorAll('[data-reveal]').forEach((el) => {
+        if (el.style.opacity !== '0') return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.94 && r.bottom > 0) { el.style.opacity = '1'; el.style.transform = 'none'; }
+      });
+    };
+
+    this._setup();
+    window.addEventListener('scroll', this._onScrollRaf = () => {
+      if (this._ticking) return;
+      this._ticking = true;
+      requestAnimationFrame(() => { this._ticking = false; this._scroll(); });
+    }, { passive: true });
+    window.addEventListener('resize', this._onScrollRaf);
+    this._scroll();
+    requestAnimationFrame(this._scroll);
+    // Safety net: nothing may stay invisible, whatever happens to lifecycle state.
+    this._safety = setInterval(this._scroll, 900);
+  }
+
+  componentDidUpdate() { this._setup(); }
+
+  componentWillUnmount() {
+    window.removeEventListener('resize', this._resize);
+    window.removeEventListener('scroll', this._onScrollRaf);
+    window.removeEventListener('resize', this._onScrollRaf);
+    clearInterval(this._safety);
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.style.opacity === '0') { el.style.opacity = '1'; el.style.transform = 'none'; }
+    });
+  }
+
+  _setup() {
+    this._px = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+    if (this.reduced) return;
+    const nodes = document.querySelectorAll('[data-reveal]');
+    let i = 0;
+    nodes.forEach((el) => {
+      if (el.getAttribute('data-reveal-set') === '1') return;
+      el.setAttribute('data-reveal-set', '1');
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92) { el.style.opacity = '1'; el.style.transform = 'none'; return; }
+      el.style.opacity = '0';
+      el.style.transform = 'translate3d(0,30px,0)';
+      el.style.transition = 'opacity .85s cubic-bezier(.2,.8,.2,1) ' + (i % 4) * 70 + 'ms, transform .85s cubic-bezier(.2,.8,.2,1) ' + (i % 4) * 70 + 'ms';
+      el.style.willChange = 'opacity, transform';
+      i++;
+    });
+  }
+
+  renderVals() {
+    const affiliations = [
+      { name: 'Spark Clear Aligner System', note: 'The clear aligner system we use for suitable cases.' },
+      { name: 'Australian Dental Association', note: 'The national body for registered dental practitioners.' },
+      { name: 'Orthodontics Australia', note: 'Public education arm of the specialist profession.' },
+      { name: 'Australian Society of Orthodontists', note: 'Membership is limited to registered specialists.' }
+    ];
+    const S = [1, 2, 3, 4, 5];
+    const q = (name, quote) => ({ name: name, quote: '\u201C' + quote + '\u201D', stars: S });
+    const allReviews = [
+      q('Marie Phitidis', 'Dr Medy Liong is the best of the best. She scores a 5/5 across every aspect of service. She is extremely professional and knowledgeable but also has an incredible bed side manner with both patients and their families. Both of my children have been treated by her and I feel exceptionally grateful.'),
+      q('Anna Brayshaw', 'The whole team at Edgecliff Orthodontics have been wonderful during my son\u2019s treatment. They are accommodating, personable and extremely competent and we would highly recommend them to anyone.'),
+      q('Heidi Karonen', 'We had a fantastic experience with Dr. Liong and all the staff at Edgecliff Orthodontics. We are thrilled with the results! My daughter\u2019s confidence has skyrocketed, and she can\u2019t stop smiling.'),
+      q('Daniel', 'My daughter has started her treatment with Dr Medy Liong and her team. Everything has been so professional and smooth. My daughter\u2019s teeth situation is one of the complicated types which made us stressed a lot. Medy and her team explained to us clearly to make sure we totally understood.'),
+      q('Louise Rush', 'What an amazing team \u2014 no hesitation to recommend. They helped give my son a stunning smile and were so professional and kind while doing so. A big thank you from both of us!'),
+      q('Angus McLennan', 'My daughter has just completed 2 years of treatment and the whole experience was easy, super helpful and all around delightful. She is excited about her new look although her biggest highlight was receiving a patient of the month award.'),
+      q('Cristiana Waismann', 'Dr Christine Underhill and her staff were amazing all the way through my son\u2019s treatment. The result of his treatment is unbelievable \u2014 I highly recommend!'),
+      q('Rachel Ellis', 'My son has just finished his orthodontic treatment after 18 months and I can honestly say the whole experience was truly amazing. The process was seamless and the team highly professional, especially reception in organising appointments.'),
+      q('Stav P', 'My daughter now has beautiful teeth and a beautiful smile! Dr Underhill and all of the staff act in a professional manner at all times and are especially good in dealing with children. My daughter always felt comfortable and relaxed during her appointments.'),
+      q('rob g', 'My children had an excellent experience at Edgecliff Orthodontics with Dr Underhill. Over several years my two boys have had extensive treatments to correct their bites and straighten their teeth. Service was friendly and professional at all times.'),
+      q('Nadia', 'Dr Medy Liong and Edgecliff Orthodontics did a brilliant job correcting my daughter\u2019s teeth. They are extremely thorough, professional, and provide a very high level of service. Would highly recommend.'),
+      q('Ximena', 'Thanks Dr Christine Underhill and all the staff for looking after my son during his treatment. We are very happy with the result. I really recommend Edgecliff Orthodontics!'),
+      q('Catherine Murray', 'What a positive experience we had undertaking a course of orthodontics for our son from Christine. From the first consultation, there was a level of professionalism that gave us so much confidence. The end result was truly amazing.'),
+      q('Jess Dos Anjos', 'I put braces off for years, but after chatting to Dr Liong about the process and her answering my gazillion questions, I decided to go for it. I absolutely don\u2019t regret my decision and have the most beautiful smile ever.'),
+      q('Lisa', 'Dr Liong and her team are so lovely! We are very happy with our daughter\u2019s treatment, her teeth look amazing. Highly recommend!'),
+      q('Phuong Pham', 'Thank you Dr Medy for your talented skill and her awesome team for assisting in every one of my appointments. I find myself smiling more these days and I love my straight white teeth. It has been quite a journey but it was all worth it.'),
+      q('Lynne Knapman', 'My experience with Edgecliff Orthodontics, and in particular with Dr Medy Liong, has been fabulous. I\u2019m thrilled with the end results of course but the journey was effortless. The treatment was no-fuss and the staff were extremely accommodating.')
+    ];
+    const half = Math.ceil(allReviews.length / 2);
+    const a = allReviews.slice(0, half);
+    const b = allReviews.slice(half);
+    const reviewRowA = a.concat(a);
+    const reviewRowB = b.concat(b);
+    const faqData = [
+      { q: 'Do I need a referral to see an orthodontist?', a: 'No referral is needed. Simply call the practice and our friendly team will be happy to schedule a consultation appointment for you.', flag: false },
+      { q: 'When should a child first be assessed?', a: 'The Australian Society of Orthodontics recommends an orthodontic assessment by age 8, and no referral is required. Early examination allows your orthodontist to plan treatment carefully, achieve efficient results and minimise treatment time. If treatment is not needed yet, we simply monitor your child\u2019s growth and development with periodic reviews every 6\u201312 months at no charge.', flag: false },
+      { q: 'What does treatment cost?', a: 'A consultation fee of $210 applies \u2014 please bring your health fund card to your appointment. The cost of treatment itself depends on the complexity of your case, which we will explain in full at your consultation. We also offer interest-free monthly payment plans: you pay an initial deposit at the start of treatment and spread the balance across monthly instalments over the course of your treatment.', flag: false },
+      { q: 'What is the Spark Clear Aligner System?', a: 'Spark is a clear aligner system we use as an alternative to fixed braces. Whether it suits your case depends on your bite, which we assess at your first consultation.', flag: false },
+      { q: 'Can adults have orthodontic treatment?', a: 'Yes. We treat patients of all ages, and there is a wide range of treatment options available for adults.', flag: false },
+      { q: 'Where do I park, or how do I get there?', a: 'Our Edgecliff rooms sit directly above Edgecliff Station. Take the train or bus to Edgecliff, and when you exit the station take the escalators on your left up to the shopping centre.', flag: false }
+    ];
+    return {
+      isNarrow: this.state.isNarrow,
+      isWide: !this.state.isNarrow,
+      showPhonePill: this.state.wide,
+      menuOpen: this.state.menuOpen && this.state.isNarrow,
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      showReviews: this.props.showReviews !== false,
+      affiliations: affiliations,
+      pillars: [
+        { num: '01', title: 'A bite that works, not just teeth that look straight', body: 'We go beyond aesthetics to improve your bite, reduce the risk of periodontal disease and improve related conditions.' },
+        { num: '02', title: 'Specialists, not generalists', body: 'Orthodontics is all we do. Every treatment plan is designed and monitored by a registered specialist orthodontist.' },
+        { num: '03', title: 'Modern appliances, shorter treatment', body: 'The practice employs advanced techniques and modern appliances designed to achieve the best result in a minimum of treatment time.' }
+      ],
+      segments: [
+        { title: 'Children', age: 'Early assessment', href: '#treatments', photo: "'uploads/ChatGPT%20Image%20Aug%207,%202026,%2012_50_07%20AM%20(2).png'", body: 'We specialise in early treatment, guiding growth while the adult teeth are still coming through so later treatment is simpler.' },
+        { title: 'Teens', age: 'Braces & aligners', href: '#treatments', photo: "'uploads/ChatGPT%20Image%20Aug%207,%202026,%2012_50_07%20AM%20(3).png'", body: 'The most common age for treatment. Fixed braces or clear aligners, chosen around the case and around school and sport.' },
+        { title: 'Adults', age: 'Any age', href: '#treatments', photo: "'uploads/ChatGPT%20Image%20Aug%207,%202026,%2012_50_07%20AM%20(4).png'", body: 'It is never too late. A wide range of discreet options is available for adults who were never treated, or whose teeth have shifted.' }
+      ],
+      treatments: [
+        { num: '01', title: 'Fixed braces', kind: 'Fixed', bestFor: 'Complex bites, teens and adults', body: 'The most versatile option, and still the most precise way to correct a complex bite. Worn continuously, so nothing depends on remembering to put them back in.' },
+        { num: '02', title: 'Spark Clear Aligner System', kind: 'Removable', bestFor: 'Adults and older teens, suitable cases', body: 'A clear, removable alternative to fixed braces. Every stage is planned and monitored by your orthodontist rather than posted to you.' },
+        { num: '03', title: 'Early treatment for children', kind: 'Plates, expanders, partial braces', bestFor: 'Children from around age 8', body: 'We can assess your child as soon as their adult teeth begin to develop. Interceptive treatment can resolve issues while there is still a mix of baby and adult teeth, reducing complexity later.' }
+      ],
+      steps: [
+        { n: '1', title: 'Call our rooms', body: 'Appointments are booked over the phone on (02) 9327 2800. Tell us who the appointment is for and which location suits you.' },
+        { n: '2', title: 'Your first consultation', body: 'We examine your teeth and bite, take the records we need, and explain what we find in plain language. A consultation fee of $210 applies — please bring your health fund card.' },
+        { n: '3', title: 'A plan you understand', body: 'We set out your options, what each involves, roughly how long it takes and what it will cost, before anything begins.' },
+        { n: '4', title: 'Treatment and review', body: 'Regular appointments as your teeth move, with your orthodontist monitoring progress the whole way through.' }
+      ],
+      team: [
+        {
+          name: 'Dr Christine Underhill',
+          role: 'BDS MSc (Lon) MOrth RCS (Eng) Dip Orth RCS (Eng)',
+          photo: 'uploads/Dr%20Christine%20Underhill.png',
+          flag: '',
+          bio: 'She established Edgecliff Orthodontics in 1997, seven years after arriving in Australia. She trained as an undergraduate in Cardiff, Wales, and completed her specialist orthodontic program at the Royal London Hospital, gaining her Masters of Orthodontics and Membership in Orthodontics at the Royal College of Surgeons, England. She lives in Clovelly with her husband Andy and their two sons, and enjoys pilates, yoga and walking her dog Scruffy.'
+        },
+        {
+          name: 'Dr Medy Liong',
+          role: 'BE (Chem) BA BDent (Hons) (Syd) MOrth (HK) MOrth RCSEd',
+          photo: 'uploads/Dr%20Medy%20Liong.png',
+          flag: '',
+          bio: 'Dr Liong completed a combined Bachelor of Chemical Engineering and Bachelor of Arts at the University of Sydney, then spent a year backpacking around Europe. She went on to complete a Bachelor of Dentistry (Honours), also at the University of Sydney, followed by her Masters of Orthodontics at the University of Hong Kong, and was awarded Membership in Orthodontics at the Royal College of Surgeons, Edinburgh. Alongside her passion for orthodontics, she loves running and spending time with her young family.'
+        }
+      ],
+      ratingStars: [1, 2, 3, 4, 5],
+      rowA: reviewRowA,
+      rowB: reviewRowB,
+      locations: [
+        {
+          name: 'Edgecliff', mapLabel: 'Map — Edgecliff',
+          address: 'Suite 508, Eastpoint Tower, 180 Ocean Street, Edgecliff NSW 2027',
+          directions: 'Take the train or bus to Edgecliff. When exiting the train station, take the escalators on your left up to the shopping centre.',
+          hours: [
+            { d: 'Monday – Wednesday', t: '8:30am – 5:00pm' },
+            { d: 'Thursday', t: 'Closed' },
+            { d: 'Friday', t: '8:30am – 5:00pm' },
+            { d: 'Saturday & Sunday', t: 'Closed' }
+          ],
+          hoursNote: 'First appointment 8:30am, last appointment 4:45pm.',
+          hoursFlag: ''
+        }
+      ],
+      faqs: faqData.map((f, i) => ({
+        q: f.q, a: f.a, flag: f.flag,
+        open: this.state.openFaq === i,
+        sign: this.state.openFaq === i ? '\u2212' : '+',
+        onClick: () => this.setState((s) => ({ openFaq: s.openFaq === i ? -1 : i }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
