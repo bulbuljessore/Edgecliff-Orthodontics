@@ -36,12 +36,12 @@ button{font:inherit;cursor:pointer}
     </a>
     <sc-if value="{{ isWide }}" hint-placeholder-val="{{ true }}">
       <nav style="display:flex;align-items:center;gap:clamp(14px,1.9vw,30px);margin-left:auto">
-        <a href="#care" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Our care</a>
-        <a href="#patients" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Children &amp; teens</a>
-        <a href="#treatments" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Treatments</a>
-        <a href="#team" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Our team</a>
-        <a href="#locations" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Locations</a>
-        <a href="#faq" style="font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">FAQ</a>
+        <a href="#care" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Our care</a>
+        <a href="#patients" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Children &amp; teens</a>
+        <a href="#treatments" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Treatments</a>
+        <a href="#team" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Our team</a>
+        <a href="#locations" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">Locations</a>
+        <a href="#faq" style="display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:#1F1B1D;letter-spacing:-0.01em;white-space:nowrap" style-hover="color:#166F69">FAQ</a>
       </nav>
       <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
         <sc-if value="{{ showPhonePill }}" hint-placeholder-val="{{ true }}">
@@ -61,7 +61,7 @@ button{font:inherit;cursor:pointer}
     </sc-if>
   </div>
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-    <nav style="border-top:1px solid rgba(74,44,77,0.12);background:#FBF9FA;padding:12px clamp(18px,4vw,56px) 24px;display:flex;flex-direction:column">
+    <nav style="border-top:1px solid rgba(74,44,77,0.12);background:#FBF9FA;padding:12px clamp(18px,4vw,56px) 24px;display:flex;flex-direction:column;max-height:calc(100vh - 66px);overflow-y:auto;-webkit-overflow-scrolling:touch">
       <a href="#care" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;font-size:17px;font-weight:500;color:#1F1B1D;border-bottom:1px solid rgba(74,44,77,0.09)">Our care</a>
       <a href="#patients" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;font-size:17px;font-weight:500;color:#1F1B1D;border-bottom:1px solid rgba(74,44,77,0.09)">Children, teens &amp; adults</a>
       <a href="#treatments" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;font-size:17px;font-weight:500;color:#1F1B1D;border-bottom:1px solid rgba(74,44,77,0.09)">Treatments</a>
@@ -97,7 +97,7 @@ button{font:inherit;cursor:pointer}
       <div data-parallax="0.14" role="img" aria-label="Patient smiling in the treatment chair at Edgecliff Orthodontics" style="position:relative;aspect-ratio:21/9;min-height:260px;background-color:#F1EBF2;background-image:url('uploads/ChatGPT%20Image%20Aug%207,%202026,%2012_50_06%20AM%20(1).png');background-size:cover;background-position:30% 40%;background-repeat:no-repeat"></div>
     </div>
 
-    <div data-reveal="up" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:transparent;border:1px solid rgba(74,44,77,0.14);border-top:none;border-radius:0 0 clamp(14px,1.6vw,22px) clamp(14px,1.6vw,22px);overflow:hidden;margin-top:-1px">
+    <div data-reveal="up" data-cols="trio" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:transparent;border:1px solid rgba(74,44,77,0.14);border-top:none;border-radius:0 0 clamp(14px,1.6vw,22px) clamp(14px,1.6vw,22px);overflow:hidden;margin-top:-1px">
       <div style="background:#FBF9FA;box-shadow:0 0 0 1px rgba(74,44,77,0.14);padding:22px clamp(18px,2vw,28px)">
         <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#166F69;margin-bottom:8px">Eastern Suburbs</div>
         <div style="font-size:15px;line-height:1.5;color:#1F1B1D">Suite 508, Eastpoint Tower<br />180 Ocean Street, Edgecliff 2027</div>
@@ -123,7 +123,7 @@ button{font:inherit;cursor:pointer}
       <span style="font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:#5C525A">Registered &amp; accredited with</span>
       <span style="font-size:13px;color:#5C525A">Specialist orthodontists — orthodontics is all we do</span>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:transparent;border:1px solid rgba(74,44,77,0.14);border-radius:clamp(10px,1.2vw,16px);overflow:hidden">
+    <div data-cols="quad" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:transparent;border:1px solid rgba(74,44,77,0.14);border-radius:clamp(10px,1.2vw,16px);overflow:hidden">
       <sc-for list="{{ affiliations }}" as="a" hint-placeholder-count="4">
         <div data-reveal="up" style="background:#FBF9FA;box-shadow:0 0 0 1px rgba(74,44,77,0.14);padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:14px;transition:background .35s ease" style-hover="background:#F3EDF4">
           <span style="width:36px;height:36px;border-radius:8px;border:1px dashed rgba(74,44,77,0.35);display:block;flex-shrink:0"></span>
@@ -142,7 +142,7 @@ button{font:inherit;cursor:pointer}
     <p data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(27px,4.1vw,58px);line-height:1.18;letter-spacing:-0.028em;color:#FBF9FA;text-wrap:balance">Welcome to our specialist orthodontic practice, servicing Sydney's Eastern Suburbs.</p>
     <p data-reveal="up" style="margin:clamp(26px,3vw,42px) auto 0;font-size:clamp(16px,1.3vw,19px);line-height:1.7;color:#D9CEDD;max-width:64ch;text-wrap:pretty">Orthodontics can give you a beautiful smile you're proud to show off, but it is also much more than that. With decades of experience caring for patients of all ages, our specialist team are here to give you a treatment result that is healthy too.</p>
   </div>
-  <div data-reveal="up" style="position:relative;max-width:1060px;margin:clamp(44px,5vw,76px) auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:transparent;border:1px solid rgba(251,249,250,0.22);border-radius:clamp(10px,1.2vw,16px);overflow:hidden">
+  <div data-reveal="up" data-cols="quad" style="position:relative;max-width:1060px;margin:clamp(44px,5vw,76px) auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:transparent;border:1px solid rgba(251,249,250,0.22);border-radius:clamp(10px,1.2vw,16px);overflow:hidden">
     <div style="background:#4A2C4D;box-shadow:0 0 0 1px rgba(251,249,250,0.22);padding:clamp(22px,2.4vw,32px) 18px">
       <div style="font-family:'Newsreader',Georgia,serif;font-size:clamp(30px,3.2vw,44px);line-height:1;color:#FBF9FA;letter-spacing:-0.03em">1997</div>
       <div style="font-size:12px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:#D9CEDD;margin-top:12px">In Edgecliff since</div>
@@ -192,7 +192,7 @@ button{font:inherit;cursor:pointer}
       <p data-reveal="up" style="margin:0;font-size:clamp(15px,1.2vw,18px);line-height:1.65;color:#D9CEDD;max-width:34ch;text-wrap:pretty">The right time to start is different for everyone. Here is what treatment usually looks like at each stage.</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(14px,1.6vw,22px)">
+    <div data-cols="cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(14px,1.6vw,22px)">
       <sc-for list="{{ segments }}" as="s" hint-placeholder-count="3">
         <a href="{{ s.href }}" data-reveal="up" style="display:block;border:1px solid rgba(251,249,250,0.2);border-radius:clamp(12px,1.4vw,18px);overflow:hidden;background:rgba(251,249,250,0.05);color:#FBF9FA;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s ease,border-color .4s ease" style-hover="transform:translateY(-6px);background:rgba(251,249,250,0.1);border-color:rgba(47,168,160,0.7);color:#FBF9FA">
           <div style="position:relative;aspect-ratio:4/3;background-color:rgba(251,249,250,0.06);background-image:url({{ s.photo }});background-size:cover;background-position:50% 22%;background-repeat:no-repeat"></div>
@@ -216,7 +216,7 @@ button{font:inherit;cursor:pointer}
 
     <div style="border-top:1px solid rgba(74,44,77,0.22)">
       <sc-for list="{{ treatments }}" as="t" hint-placeholder-count="3">
-        <div data-reveal="up" style="position:relative;border-bottom:1px solid rgba(74,44,77,0.16);padding:clamp(26px,3.2vw,48px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(18px,2.6vw,44px);align-items:start;transition:background .4s ease,padding-left .4s cubic-bezier(.2,.8,.2,1),padding-right .4s cubic-bezier(.2,.8,.2,1)" style-hover="background:#F3EDF4;padding-left:clamp(14px,1.6vw,26px);padding-right:clamp(14px,1.6vw,26px)">
+        <div data-reveal="up" data-cols="treat" style="position:relative;border-bottom:1px solid rgba(74,44,77,0.16);padding:clamp(26px,3.2vw,48px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(18px,2.6vw,44px);align-items:start;transition:background .4s ease,padding-left .4s cubic-bezier(.2,.8,.2,1),padding-right .4s cubic-bezier(.2,.8,.2,1)" style-hover="background:#F3EDF4;padding-left:clamp(14px,1.6vw,26px);padding-right:clamp(14px,1.6vw,26px)">
           <div style="display:flex;align-items:flex-start;gap:clamp(14px,1.6vw,24px)">
             <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:0.08em;color:#166F69;padding-top:10px;flex-shrink:0">{{ t.num }}</span>
             <h3 style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(26px,3.4vw,48px);line-height:1.05;letter-spacing:-0.03em;color:#4A2C4D;text-wrap:balance">{{ t.title }}</h3>
@@ -271,7 +271,7 @@ button{font:inherit;cursor:pointer}
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(14px,1.6vw,22px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:clamp(14px,1.6vw,22px)">
       <sc-for list="{{ team }}" as="m" hint-placeholder-count="0">
         <div data-reveal="up" style="border:1px solid rgba(74,44,77,0.16);border-radius:clamp(12px,1.4vw,18px);background:#FFFFFF;overflow:hidden;display:flex;flex-wrap:wrap;align-items:stretch;align-content:flex-start">
           <div role="img" aria-label="{{ m.name }}" style="flex:1 1 240px;min-width:0;min-height:clamp(320px,25vw,430px);background-color:#F1EBF2;background-image:url({{ m.photo }});background-size:cover;background-position:50% 12%;background-repeat:no-repeat"></div>
@@ -352,7 +352,7 @@ button{font:inherit;cursor:pointer}
         <div role="img" aria-label="Entrance to Eastpoint Tower, 180 Ocean Street" style="flex:1 1 240px;min-width:0;border-radius:clamp(14px,1.8vw,24px);overflow:hidden;min-height:clamp(260px,28vw,400px);background-color:#F1EBF2;background-image:url('uploads/ChatGPT%20Image%20Aug%207,%202026,%2012_50_08%20AM%20(6).png');background-size:cover;background-position:50% 60%;background-repeat:no-repeat"></div>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1px;background:transparent;margin-top:clamp(28px,3.4vw,52px)">
+      <div data-cols="quad" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1px;background:transparent;margin-top:clamp(28px,3.4vw,52px)">
         <div data-reveal="up" style="background:#FBF9FA;box-shadow:0 0 0 1px rgba(74,44,77,0.16);padding:clamp(24px,2.6vw,36px) clamp(18px,2vw,28px)">
           <div style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#166F69;margin-bottom:16px">The rooms</div>
           <address style="font-style:normal;font-family:'Newsreader',Georgia,serif;font-size:clamp(19px,1.8vw,25px);line-height:1.35;letter-spacing:-0.02em;color:#4A2C4D">{{ l.address }}</address>
@@ -383,7 +383,7 @@ button{font:inherit;cursor:pointer}
 </section>
 
 <section id="faq" data-screen-label="FAQ" style="padding:clamp(70px,9vw,150px) clamp(18px,4vw,56px);background:#F7F3F8;border-top:1px solid rgba(74,44,77,0.1)">
-  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(30px,4vw,72px);align-items:start">
+  <div style="max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:clamp(30px,4vw,72px);align-items:start">
     <div style="position:sticky;top:clamp(96px,11vw,140px)">
       <div data-reveal="up" style="font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#166F69;margin-bottom:20px">Common questions</div>
       <h2 data-reveal="up" style="margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(32px,4.6vw,62px);line-height:1.03;letter-spacing:-0.03em;color:#4A2C4D;max-width:12ch;text-wrap:balance">Before you call</h2>
@@ -437,7 +437,7 @@ button{font:inherit;cursor:pointer}
 
 <footer data-screen-label="Footer" style="background:#1F1B1D;color:#FBF9FA;padding:clamp(52px,6vw,90px) clamp(18px,4vw,56px) clamp(28px,3vw,44px)">
   <div style="max-width:1320px;margin:0 auto">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(18px,2.2vw,30px);padding-bottom:clamp(36px,4vw,60px);border-bottom:1px solid rgba(251,249,250,0.16)">
+    <div data-cols="quad" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(18px,2.2vw,30px);padding-bottom:clamp(36px,4vw,60px);border-bottom:1px solid rgba(251,249,250,0.16)">
       <a href="#locations" style="position:relative;min-height:clamp(270px,28vw,340px);border-radius:clamp(12px,1.4vw,18px);overflow:hidden;border:1px solid rgba(251,249,250,0.2);background-color:#26212B;background-image:url('uploads/ChatGPT%20Image%20Aug%207,%202026,%2012_50_09%20AM%20(8).png');background-size:cover;background-position:50% 45%;background-repeat:no-repeat;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,2.2vw,28px);color:#FBF9FA;transition:border-color .4s ease" style-hover="border-color:#2FA8A0;color:#FBF9FA">
         <span style="position:absolute;inset:0;background:linear-gradient(to top,rgba(31,27,29,0.92) 0%,rgba(31,27,29,0.55) 42%,rgba(31,27,29,0.05) 100%);pointer-events:none"></span>
         <span style="position:relative;font-family:'Newsreader',Georgia,serif;font-size:clamp(21px,2vw,28px);letter-spacing:-0.02em;line-height:1.2;color:#FBF9FA">Suite 508, Eastpoint Tower<br />180 Ocean Street, Edgecliff</span>
@@ -519,14 +519,17 @@ button{font:inherit;cursor:pointer}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;showReviews&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;}}">
 class Component extends DCLogic {
-  state = { isNarrow: false, wide: false, menuOpen: false, openFaq: 0 };
+  state = { isNarrow: false, wide: false, bp: 5, menuOpen: false, openFaq: 0 };
 
   componentDidMount() {
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this._resize = () => {
-      const n = window.innerWidth < 1100;
-      const w = window.innerWidth >= 1240;
-      if (n !== this.state.isNarrow || w !== this.state.wide) this.setState({ isNarrow: n, wide: w, menuOpen: false });
+      const vw = window.innerWidth;
+      const n = vw < 1100;
+      const w = vw >= 1240;
+      const bp = vw < 620 ? 0 : vw < 760 ? 1 : vw < 1000 ? 2 : vw < 1100 ? 3 : vw < 1240 ? 4 : 5;
+      this._cols();
+      if (n !== this.state.isNarrow || w !== this.state.wide || bp !== this.state.bp) this.setState({ isNarrow: n, wide: w, bp: bp, menuOpen: false });
     };
     this._resize();
     window.addEventListener('resize', this._resize);
@@ -576,7 +579,23 @@ class Component extends DCLogic {
     });
   }
 
+  // Column counts per device class. Inline auto-fit is the pre-JS fallback; this refines it.
+  _cols() {
+    const vw = window.innerWidth;
+    const map = {
+      quad: vw < 620 ? '1fr' : vw < 1100 ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
+      trio: vw < 760 ? '1fr' : 'repeat(3,minmax(0,1fr))',
+      cards: vw < 760 ? '1fr' : 'repeat(3,minmax(0,1fr))',
+      treat: vw < 900 ? '1fr' : 'minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,0.9fr)'
+    };
+    document.querySelectorAll('[data-cols]').forEach((el) => {
+      const v = map[el.getAttribute('data-cols')];
+      if (v && el.style.gridTemplateColumns !== v) el.style.gridTemplateColumns = v;
+    });
+  }
+
   _setup() {
+    this._cols();
     this._px = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
     if (this.reduced) return;
     const nodes = document.querySelectorAll('[data-reveal]');
